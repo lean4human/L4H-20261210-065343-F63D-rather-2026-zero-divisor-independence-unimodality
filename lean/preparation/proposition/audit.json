@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The quantifier includes fields with an empty nonzero-zero-divisor graph, where the independence number is zero and the mode interval collapses.",
+      "clause": "source-question",
+      "conclusion": "The existential mode condition is exactly weak increase through m followed by weak decrease from m to d, so it preserves the source’s unimodality direction.",
+      "definitions": "The target comment and proposition identify this as Rather’s unnumbered page-18 question, while the graph and coefficient definitions are expanded immediately above it.",
+      "dependencies": "The source question is separate from the immediately preceding residue-ring conjecture and from the later three-prime Problem 1, so no narrower theorem is substituted.",
+      "hypotheses": "The target supplies commutativity, nontriviality, finite vertex type, and the induced empty-graph allowance required by the source convention.",
+      "nonvacuity": "The finite type and Fintype.ofFinite instance make the coefficient function a concrete count of powerset subsets at every natural index.",
+      "quantifiers": "The source asks about any zero-divisor graph, and the Lean proposition universally quantifies every commutative nontrivial ring whose zero-divisor vertex subtype is finite.",
+      "scope_and_credit": "The source is credited to Bilal Ahmad Rather at arXiv:2606.04789v1 page 18, and the target does not attribute a general solution to the partial TrureTuring declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A field has no such vertices, and the subtype therefore becomes empty, which is explicitly permitted by the finite graph hypothesis.",
+      "clause": "ring-vertex-definition",
+      "conclusion": "Every counted vertex is precisely a nonzero element with a nonzero annihilator, so the target does not include zero or units by accident.",
+      "definitions": "The exact Lean subtype requires x ≠ 0 and supplies a witness y with y ≠ 0 and x*y = 0, matching the paper’s nonzero zero-divisor definition.",
+      "dependencies": "The graph and coefficient definitions consume this subtype directly, so the finiteness and independent-set clauses refer to the same vertex object.",
+      "hypotheses": "Mathlib’s CommRing supplies the ring operations and identity, while the separate Nontrivial instance expresses the paper’s identity inequality assumption.",
+      "nonvacuity": "The witness condition prevents arbitrary nonzero ring elements from entering the graph and gives the intended Anderson–Livingston vertex set.",
+      "quantifiers": "The source definition applies to each element x of a commutative ring with 1 ≠ 0, and the Lean subtype is parameterized by every such ring.",
+      "scope_and_credit": "The definition is taken from Rather’s section-1 convention and is credited to the paper’s zero-divisor graph setup rather than to the separate pqr formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Self-adjacency is rejected by the x ≠ y conjunct, and an empty vertex subtype produces the allowed empty graph without special exclusions.",
+      "clause": "anderson-livingston-adjacency",
+      "conclusion": "The resulting SimpleGraph is the Anderson–Livingston graph used by the independence-number and coefficient definitions.",
+      "definitions": "The relation is x ≠ y ∧ x.val*y.val = 0, with a commutativity proof for symmetry and the distinctness component enforcing looplessness.",
+      "dependencies": "The coefficient’s IsIndepSet predicate evaluates this exact adjacency relation, linking the paper’s graph definition to every counted independent set.",
+      "hypotheses": "Because the subtype already excludes zero and enforces the annihilator witness, the adjacency clause adds only the source’s pairwise zero-product condition.",
+      "nonvacuity": "The graph relation is symmetric because CommRing gives multiplication commutativity, so the SimpleGraph structure is mathematically well-defined.",
+      "quantifiers": "For any two subtype vertices x and y, the Lean adjacency relation requires both distinctness and zero product, exactly as the source says for two distinct nonzero zero divisors.",
+      "scope_and_credit": "The source convention is Rather’s citation of Anderson–Livingston, while the Lean encoding is the registered target’s formal restatement and carries no claim of solving it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k greater than the independence number the filtered cardinality is zero, while the target’s monotonicity intervals stop at d as in the source polynomial.",
+      "clause": "independence-coefficients",
+      "conclusion": "The coefficient sequence used in the monotonicity claim is the independence-polynomial coefficient sequence, including the empty set when k = 0.",
+      "definitions": "The Finset powerset is filtered by SimpleGraph.IsIndepSet and S.card = k, and its cardinality is the coefficient s_k described in the paper.",
+      "dependencies": "This coefficient definition feeds the local function a in wishpool_target_prop, and d is taken from the same graph’s independence number.",
+      "hypotheses": "Fintype V is obtained from the finite vertex assumption, while Classical supplies the decidable finite enumeration needed by the noncomputable definition.",
+      "nonvacuity": "The empty subset belongs to the powerset and is independent, so the constant coefficient is represented rather than omitted.",
+      "quantifiers": "For every finite graph supplied through Fintype V and every natural k, the coefficient function counts subsets with exactly k vertices.",
+      "scope_and_credit": "The paper’s §2 coefficient convention is the source, and the target formalizes it without importing the separate log-concavity theorem for pqr moduli.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint m = 0 and the empty-graph case d = 0 are allowed, and overlapping intervals share the mode coefficient as required.",
+      "clause": "unimodal-mode-quantifier",
+      "conclusion": "The conjunction exactly states unimodality in the source direction and does not reverse either inequality or replace the universal graph claim by a special family.",
+      "definitions": "MonotoneOn a (Set.Iic m) means weak increase on every index at most m, and AntitoneOn a (Set.Icc m d) means weak decrease from m through d.",
+      "dependencies": "The mode statement depends only on the graph, coefficient, and natural-order interval definitions already fixed in Target.lean.",
+      "hypotheses": "The function a is the coefficient count and d is the graph independence number, so both monotonicity predicates range over the source’s coefficient sequence.",
+      "nonvacuity": "Every finite graph has a well-defined natural independence number and finite coefficient counts, so the existential statement is a substantive property.",
+      "quantifiers": "The Lean target universally quantifies the ring and then existentially chooses a natural m with m ≤ d, matching the source’s 0 ≤ m ≤ d mode quantifier because m is natural.",
+      "scope_and_credit": "The source is Rather’s page-18 open question; the fixed pqr declaration is cited only as a partial special case and cannot settle this universal target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d76ace9de4a5bd72fe37b4fe5b3ccb59fe12c28ec74f585129bd627dd6423cfc",
+  "repository": "lean4human/L4H-20261210-065343-F63D-rather-2026-zero-divisor-independence-unimodality",
+  "reviewer_operation": "site-review-cI0cknwyXjrB2V6PMpf_escl3S7wGylFG23w3BcafX0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The review covers the full source question, the ring and graph definitions, the independence-polynomial coefficient convention, the universal finite-domain quantifier, the weak unimodality direction, endpoint cases, and the separate pqr problem and partial declaration.",
+  "source_digest": "6df7d2449d3fcfd2e0d85c7e87404bc37c220f835d1453f598d4381696d485e1",
+  "target_id": "proposition"
+}
