@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-065343-F63D-rather-2026-zero-divisor-independence-unimodality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is the independence polynomial $I(\\Gamma(R),t)$ unimodal for every zero-divisor graph $\\Gamma(R)$ under the assumptions below? Equivalently, writing $d=\\alpha(\\Gamma(R))$, does there always exist an integer $m$ with $0\\le m\\le d$ for which the coefficient sequence $s_0,\\ldots,s_m$ is weakly increasing and $s_m,\\ldots,s_d$ is weakly decreasing?",
+          "title": "Rather’s question on unimodality of zero-divisor graph independence polynomials",
+          "value": "The question asks whether, in every finite zero-divisor graph, the counts of independent vertex sets by size always increase weakly up to a mode and decrease weakly thereafter."
+        },
+        "zh": {
+          "statement": "在下列假设下，任意零因子图 $\\Gamma(R)$ 的独立多项式 $I(\\Gamma(R),t)$ 是否都是单峰的？等价地，记 $d=\\alpha(\\Gamma(R))$，是否总存在整数 $m$ 满足 $0\\le m\\le d$，使得系数序列 $s_0,\\ldots,s_m$ 单调不减，而 $s_m,\\ldots,s_d$ 单调不增？",
+          "title": "Rather 关于任意零因子图独立多项式单峰性的问题",
+          "value": "这道题考察由环乘法决定的零因子图中，按大小排列的独立顶点集个数是否总是先单调不减、后单调不增。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Bilal Ahmad Rather"
+        ],
+        "locator": "End of §3, p. 18 (printed and PDF), the unnumbered question immediately after Conjecture 1 and before §4. “How about unimodality of the independence polynomial of any zero divisor graph?”",
+        "path": "README.md",
+        "prior_credit": "Bilal Ahmad Rather posed the general question and established unimodality for the residue rings $\\mathbb{Z}/n\\mathbb{Z}$ with $n\\in\\{p,p^2,p^3,pq,p^2q\\}$ for primes $p<q$, as summarized on p. 18. TrureTuring’s formal solution to the separate Problem 1 establishes unimodality and log-concavity for the three-distinct-prime family $n=pqr$ with primes $p<q<r$.",
+        "revision": "35970c44a8dc6b0fe496259aa48c2e5cc2ec6e06",
+        "sha256": "6df7d2449d3fcfd2e0d85c7e87404bc37c220f835d1453f598d4381696d485e1"
+      },
+      "state": "preparing",
+      "target_digest": "a47121171ce30ed00152d1a6fcb209ab7c49acbcae65e7847b9e567edabf67d7"
+    }
+  }
 }
