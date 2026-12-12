@@ -31,11 +31,11 @@
         "locator": "End of §3, p. 18 (printed and PDF), the unnumbered question immediately after Conjecture 1 and before §4. “How about unimodality of the independence polynomial of any zero divisor graph?”",
         "path": "README.md",
         "prior_credit": "Bilal Ahmad Rather posed the general question and established unimodality for the residue rings $\\mathbb{Z}/n\\mathbb{Z}$ with $n\\in\\{p,p^2,p^3,pq,p^2q\\}$ for primes $p<q$, as summarized on p. 18. TrureTuring’s formal solution to the separate Problem 1 establishes unimodality and log-concavity for the three-distinct-prime family $n=pqr$ with primes $p<q<r$.",
-        "revision": "35970c44a8dc6b0fe496259aa48c2e5cc2ec6e06",
-        "sha256": "6df7d2449d3fcfd2e0d85c7e87404bc37c220f835d1453f598d4381696d485e1"
+        "revision": "8309fe1b903ba8433b96af24dbc300c7ee6a39c6",
+        "sha256": "2530f8b6ff0f3829d79326d23792d577e75a4efd64b49ed0e8517b398e435fa0"
       },
       "state": "preparing",
-      "target_digest": "a47121171ce30ed00152d1a6fcb209ab7c49acbcae65e7847b9e567edabf67d7"
+      "target_digest": "ab73ca745ca2964410a9d518d92407f1d6f9d28b22839a1e0d7d17aceb6dcdfe"
     }
   }
 }
