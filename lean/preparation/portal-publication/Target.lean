@@ -23,7 +23,7 @@ def RatherZeroDivisorUnimodality.graph (R : Type u) [CommRing R] :
 noncomputable def RatherZeroDivisorUnimodality.coefficient {V : Type u}
     [Fintype V] (G : SimpleGraph V) (k : ℕ) : ℕ :=
   ((Finset.univ : Finset V).powerset.filter
-    (fun S => G.IsIndepSet (S : Set V) ∧ S.card = k)).card
+    (fun (S : Finset V) => G.IsIndepSet (S : Set V) ∧ S.card = k)).card
 
 /-- Rather's unnumbered question on p. 18, expressed as the proposed assertion. -/
 def wishpool_target_prop : Prop :=
