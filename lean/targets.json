@@ -24,6 +24,30 @@
           "value": "这道题考察每一张顶点集有限的零因子图中，按大小排列的独立顶点集个数是否总是先单调不减、后单调不增。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty graph gives a(0) = 1, d = 0 and m = 0. Both endpoints are permitted for the mode, including a constant sequence on a singleton interval. Equal coefficients satisfy the weak comparisons.",
+        "correspondence": {
+          "conclusion": "The mode lies between index zero and the independence number, inclusive. The coefficients are weakly increasing through the mode and weakly decreasing from it.",
+          "correspondence": "Vertex subtypes preserve each qualifying element and edge. The typed powerset filter counts the independent subsets at each size. The independence number is the greatest size with a positive count, and the interval comparisons express the coefficient chain in both directions.",
+          "definitions": "Section 1, p. 2, gives the ring, nonzero zero divisors and Anderson–Livingston edge rule. Section 2, pp. 3–4, defines independent sets, their maximum size and the polynomial and includes the empty graph.",
+          "hypotheses": "A nontrivial unital commutative ring and a finite subtype of nonzero zero divisors suffice. Every nonempty graph of this form is connected, as shown in the audit.",
+          "reviewer": "site-review-_53PIZy5vsBkCXvOdp1zRKzDvSXFDjq3CKL6V9VTFl4",
+          "scope": "The target covers the general finite-graph question on p. 18. The fixed TrureTuring result linked in admin.json covers Problem 1 on p. 24 for three distinct primes and supplies background credit.",
+          "source_statement": "Rather, arXiv:2606.04789v1, §3 p. 18, asks whether the independence polynomial of any zero divisor graph is unimodal, in the unnumbered sentence between Conjecture 1 and §4."
+        },
+        "dependencies": "The static review uses the registered Mathlib commit 56a005855ea17e0b0958f73ec801ae140b0a1679, specifically SimpleGraph and independence predicates and number, Fintype.ofFinite, the finset powerset and filter, and monotone and antitone order predicates. The linked result for Problem 1 is contextual credit.",
+        "domains": "The carrier is an arbitrary Type u with CommRing and Nontrivial. Only its zero-divisor vertex type has a Finite instance. The indices, mode and coefficients are natural numbers.",
+        "evidence": {
+          "audit_sha256": "b1896f27ad936713f85f0ce7d4c0b174da741dc4f844266d12a1db9b90f149a9",
+          "owner_pull_request": 2,
+          "proposal_sha256": "496c08ad8669c7237e5c396e2042173deb860c0d3ca7969090ac1fbd532564d8"
+        },
+        "nonvacuity": "The ring modulo six yields three vertices and coefficients 1, 3, 1. The integers give an infinite nontrivial ring that satisfies the finite-vertex hypothesis.",
+        "preparer": "site-publication-1e6f780217ec85e4919e86d3db764bc9e26b052d",
+        "reviewer": "site-review-_53PIZy5vsBkCXvOdp1zRKzDvSXFDjq3CKL6V9VTFl4",
+        "source_sha256": "030eefd70cf7a78553718b06a82e0efd3dcd74b348a8943cb86487339ac2019d",
+        "target_digest": "ab73ca745ca2964410a9d518d92407f1d6f9d28b22839a1e0d7d17aceb6dcdfe"
+      },
       "source": {
         "authors": [
           "Bilal Ahmad Rather"
@@ -34,7 +58,7 @@
         "revision": "1e6f780217ec85e4919e86d3db764bc9e26b052d",
         "sha256": "030eefd70cf7a78553718b06a82e0efd3dcd74b348a8943cb86487339ac2019d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ab73ca745ca2964410a9d518d92407f1d6f9d28b22839a1e0d7d17aceb6dcdfe"
     }
   }
