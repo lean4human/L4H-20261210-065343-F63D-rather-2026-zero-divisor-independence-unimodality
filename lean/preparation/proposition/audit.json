@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The one-element ring fails Nontrivial. Nontrivial integral domains remain in scope and produce empty graphs.",
+      "clause": "ring-domain",
+      "conclusion": "For every ring with these structures whose vertex type is finite, the remaining assertion supplies a mode of that ring's coefficient sequence.",
+      "definitions": "CommRing supplies the unital ring operations and commutative multiplication. In a unital ring, Nontrivial is equivalent to 1 ≠ 0 because 1 = 0 would force every x = x·1 = x·0 = 0.",
+      "dependencies": "The correspondence uses the CommRing definition in Mathlib and the identity and absorbing-zero laws for its multiplication.",
+      "hypotheses": "The graph finiteness instance is a later binder on the subtype of ring elements. The ring hypothesis therefore permits infinite carriers.",
+      "nonvacuity": "The rationals and the residue ring modulo six both satisfy this ring hypothesis and the graph finiteness hypothesis, with empty and inhabited graphs respectively.",
+      "quantifiers": "The universe-polymorphic binder ranges over ring carriers R and over the commutative ring and nontriviality instances on each carrier.",
+      "scope_and_credit": "Rather's definition on p. 2 specifies a commutative ring with 1 ≠ 0. The question on p. 18 ranges over rings through their zero-divisor graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is excluded even if it has a nonzero annihilator. A nonzero square-zero element qualifies by using itself as the witness.",
+      "clause": "zero-divisor-vertices",
+      "conclusion": "Each qualifying element gives one vertex by subtype proof irrelevance. Several annihilating witnesses for one element still give a single vertex.",
+      "definitions": "The two subtype conjuncts are precisely x ≠ 0 and existence of y ≠ 0 with x*y = 0. The forgetful map to R identifies vertices with the qualifying elements.",
+      "dependencies": "The identification uses ordinary subtype equality on underlying values and the commutative ring multiplication.",
+      "hypotheses": "The vertex predicate uses the multiplication and zero of R. It permits witnesses of any nonzero value, including x itself.",
+      "nonvacuity": "The element 2 modulo 4 qualifies since 2·2 is zero modulo 4. The element 1 has no nonzero annihilator.",
+      "quantifiers": "For each ring element x, the subtype asks for one nonzero annihilator y in the same ambient ring.",
+      "scope_and_credit": "Section 1, p. 2, states this nonzero zero-divisor convention and attributes the graph that omits zero to Anderson and Livingston.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A square-zero vertex has no loop because the distinctness conjunct fails for an identical pair.",
+      "clause": "zero-product-adjacency",
+      "conclusion": "The adjacency formula and the symmetry and looplessness proofs produce the simple undirected graph described on p. 2.",
+      "definitions": "The values x.val and y.val are the underlying ring elements. Subtype inequality is equivalent to inequality of those elements.",
+      "dependencies": "The target uses the Mathlib SimpleGraph structure and supplies its symmetry and looplessness fields directly.",
+      "hypotheses": "Multiplication is commutative, so reversing the vertices preserves the zero product. Distinctness makes the relation irreflexive.",
+      "nonvacuity": "Modulo six, 2 and 3 are adjacent since their product is zero, while the distinct vertices 2 and 4 have product 2 modulo six.",
+      "quantifiers": "For each pair of vertices of the subtype, the adjacency relation requires both distinctness and zero product in R.",
+      "scope_and_credit": "The exact edge rule is the Anderson–Livingston convention cited by Rather on p. 2. The preceding Beck convention includes zero as a vertex.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an empty vertex type, Finset.univ is empty and its powerset contains the empty finset alone. The count at index zero is one.",
+      "clause": "finite-vertex-set",
+      "conclusion": "The enumeration makes independent-set counting a finite operation, and membership in Finset.univ is independent of the chosen enumeration.",
+      "definitions": "Finite expresses finiteness of the subtype, and Fintype.ofFinite supplies an enumeration with every vertex represented.",
+      "dependencies": "The pinned Fintype.ofFinite definition in Data/Fintype/EquivFin.lean obtains a Fintype from Finite and also works on empty types.",
+      "hypotheses": "The statement assumes finite vertex count. It sets no lower bound on that count and quantifies over ring carriers of arbitrary size.",
+      "nonvacuity": "The infinite ring of integers has an empty, hence finite, zero-divisor graph. The ring modulo six has three vertices.",
+      "quantifiers": "The finite instance applies to the vertex subtype of each quantified ring. Its Fintype enumeration is chosen locally from that instance.",
+      "scope_and_credit": "Section 1, p. 1, assumes finite graphs. Section 2, p. 4, explicitly evaluates the empty graph for a prime modulus.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty vertex set has only the independent set of size zero. Its maximum size is zero and its polynomial has degree zero.",
+      "clause": "degree",
+      "conclusion": "There is at least one independent set of size d, and none of larger size. Thus s_d is positive and d is exactly the highest nonzero coefficient index.",
+      "definitions": "The pinned SimpleGraph.indepNum is the supremum of natural numbers n for which an n-element independent set exists. The empty set puts zero in this set of sizes.",
+      "dependencies": "The pinned Clique.lean defines indepNum and provides IsIndepSet.card_le_indepNum and exists_isNIndepSet_indepNum.",
+      "hypotheses": "Finiteness bounds every possible independent-set size by the vertex count. A nonempty bounded set of natural sizes has an attained maximum.",
+      "nonvacuity": "Modulo six, the pair consisting of 2 and 4 is independent and the full triple contains edges, so d is two although the vertex count is three.",
+      "quantifiers": "The bound d is defined separately for the graph G of each quantified ring and considers all independent vertex sets.",
+      "scope_and_credit": "Rather defines alpha as the maximum independent-set size in §2, p. 3, and uses it as the top index of the generating function.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty finset satisfies independence vacuously and is the only size-zero candidate. The filter is empty at every index above the independence number.",
+      "clause": "independence-polynomial-coefficients",
+      "conclusion": "The filtered cardinality is s_k. These counts recover the polynomial as the finite sum through d because every coefficient above d vanishes.",
+      "definitions": "Powerset enumerates the vertex subsets without repeats. Coercion to Set V preserves membership, IsIndepSet requires pairwise nonadjacency of distinct members, and S.card measures the subset size.",
+      "dependencies": "Pinned Finset.mem_powerset and Finset.mem_filter give the membership tests. SimpleGraph.isIndepSet_iff gives the pairwise test. The explicit binder supplies the Finset V type at the filter predicate.",
+      "hypotheses": "Fintype makes every vertex subset representable by a unique finset. The coefficient type is ℕ, so the counts use the ordinary natural-number order for any characteristic of R.",
+      "nonvacuity": "The constant count is always one. On a nonempty graph each singleton is independent, so the coefficient at one is the vertex count.",
+      "quantifiers": "For each natural k, the filter tests every subset of the finite vertex type V once and counts each subset satisfying both conditions.",
+      "scope_and_credit": "Section 2, pp. 3–4, gives the independent-set counts and their generating function. The target represents the generating function by its coefficient sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For m = 0 or m = d, one side is a singleton. For d = 0 both are singletons, and m = 0 witnesses the constant polynomial. Equal neighboring coefficients are allowed.",
+      "clause": "weak-unimodality",
+      "conclusion": "The pairwise comparisons imply each adjacent inequality in the printed chain. Conversely, transitivity of ≤ in each part of the chain gives both pairwise comparisons.",
+      "definitions": "On natural indices Iic m is the interval from zero to m. Icc m d is the closed interval from m to d. MonotoneOn and AntitoneOn both use weak inequalities.",
+      "dependencies": "The definitions of MonotoneOn and AntitoneOn in the pinned Order/Monotone/Defs.lean use index and value inequalities over the supplied intervals.",
+      "hypotheses": "The bound m ≤ d places m in the coefficient range. Both intervals include m, so the two comparisons join at the same coefficient.",
+      "nonvacuity": "The graph for the ring modulo six is a path with three vertices and counts 1, 3, 1, so index one witnesses the two comparisons and both directions are exercised.",
+      "quantifiers": "Each ring has its own existential mode m. For all index pairs i ≤ j in 0 through m the condition gives a i ≤ a j, and for all pairs in m through d it gives a j ≤ a i.",
+      "scope_and_credit": "The property is the weak unimodality chain of §1, p. 1, applied to the unnumbered question in §3, p. 18. Problem 1 on p. 24 asks for both unimodality and log-concavity on the separate three-prime family.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "496c08ad8669c7237e5c396e2042173deb860c0d3ca7969090ac1fbd532564d8",
+  "repository": "lean4human/L4H-20261210-065343-F63D-rather-2026-zero-divisor-independence-unimodality",
+  "reviewer_operation": "site-review-_53PIZy5vsBkCXvOdp1zRKzDvSXFDjq3CKL6V9VTFl4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen target matches Rather's arXiv:2606.04789v1 question at the end of §3, p. 18, using the weak coefficient chain on p. 1, the nonzero zero-divisor graph on p. 2, and the polynomial definition and empty prime-field example on pp. 3–4. The introduction's connectedness convention introduces no extra restriction here. For distinct vertices x and y with xy ≠ 0, choose nonzero annihilators a of x and b of y. If ab ≠ 0 then ab annihilates both and gives a common neighbor. It differs from x and y since xy ≠ 0. If ab = 0 the sequence x, a, b, y is a walk after deleting consecutive repeats. The empty case follows the explicit example on p. 4. Page 1 calls the mode index positive but prints 0 ≤ p ≤ n. The printed weak chain and p. 4 constant polynomial give the inclusive reading used by the fixed README. Adjacent and pairwise inequalities agree by transitivity. The finite set of independent-set sizes contains zero, attains d, and gives zero coefficients above d. Problem 1 on p. 24 and the linked theorem RatherProblemOne.rather_problem_one at commit 1161e97e2525bf5f234321685d4420c8c52f30a4 address a specific three-prime family and supply background credit. Comparing failed-target.lean and frozen-target.lean gives one line changed at line 26. The binder fun S becomes fun (S : Finset V), which fixes the predicate's argument type before the Set V coercion and uses Finset.card for its size. Finset.powerset already provides a Finset (Finset V), so this is an elaboration-level type annotation with the same mathematical filter. No scope or mathematical mismatch was found. This is a static review with compilation outside its scope.",
+  "source_digest": "030eefd70cf7a78553718b06a82e0efd3dcd74b348a8943cb86487339ac2019d",
+  "target_id": "proposition"
+}
