@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $R$ be a commutative ring with identity $1_R\\ne 0_R$.",
+      "id": "ring-domain",
+      "lean_fragment": "∀ (R : Type u) [CommRing R] [Nontrivial R]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The vertices of $\\Gamma(R)$ are the nonzero elements $x\\in R$ for which there exists a nonzero $y\\in R$ with $xy=0$.",
+      "id": "zero-divisor-vertices",
+      "lean_fragment": "{x : R // x ≠ 0 ∧ ∃ y : R, y ≠ 0 ∧ x * y = 0}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two distinct vertices are adjacent exactly when their product is zero.",
+      "id": "zero-product-adjacency",
+      "lean_fragment": "Adj x y := x ≠ y ∧ x.val * y.val = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume $\\Gamma(R)$ has finitely many vertices, allowing the empty graph.",
+      "id": "finite-vertex-set",
+      "lean_fragment": "[Finite (RatherZeroDivisorUnimodality.Vertex R)],\n    letI : Fintype (RatherZeroDivisorUnimodality.Vertex R) :=\n      Fintype.ofFinite (RatherZeroDivisorUnimodality.Vertex R)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $d=\\alpha(\\Gamma(R))$ be the maximum size of an independent vertex set.",
+      "id": "degree",
+      "lean_fragment": "let d := G.indepNum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $k$, let $s_k$ count the independent vertex sets of size $k$, including the empty set for $k=0$. Then $I(\\Gamma(R),t)=\\sum_{k=0}^{d}s_k t^k$.",
+      "id": "independence-polynomial-coefficients",
+      "lean_fragment": "noncomputable def RatherZeroDivisorUnimodality.coefficient {V : Type u}\n    [Fintype V] (G : SimpleGraph V) (k : ℕ) : ℕ :=\n  ((Finset.univ : Finset V).powerset.filter\n    (fun (S : Finset V) => G.IsIndepSet (S : Set V) ∧ S.card = k)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "does there always exist an integer $m$ with $0\\le m\\le d$ for which the coefficient sequence $s_0,\\ldots,s_m$ is weakly increasing and $s_m,\\ldots,s_d$ is weakly decreasing?",
+      "id": "weak-unimodality",
+      "lean_fragment": "∃ m : ℕ, m ≤ d ∧ MonotoneOn a (Set.Iic m) ∧ AntitoneOn a (Set.Icc m d)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1e6f780217ec85e4919e86d3db764bc9e26b052d",
+  "reading": {
+    "en": {
+      "contribution": "The target states the general question in terms of counts of independent vertex sets. It includes rings with an empty zero-divisor graph and asks for a mode between the constant term and the highest nonzero coefficient.",
+      "credit": "Bilal Ahmad Rather posed the general question and reported unimodality for several families of residue rings. The linked TrureTuring formal result treats the separate case of a modulus that is the product of three distinct primes.",
+      "motivation": "Counting independent sets by size shows how many ways each number of vertices can be chosen with no edges between them. Rather asks whether zero product in a commutative ring forces these counts to rise weakly and then fall weakly.",
+      "statement": "Is the independence polynomial $I(\\Gamma(R),t)$ unimodal for every zero-divisor graph $\\Gamma(R)$ under the assumptions below? Equivalently, writing $d=\\alpha(\\Gamma(R))$, does there always exist an integer $m$ with $0\\le m\\le d$ for which the coefficient sequence $s_0,\\ldots,s_m$ is weakly increasing and $s_m,\\ldots,s_d$ is weakly decreasing?",
+      "title": "Rather’s question on unimodality of zero-divisor graph independence polynomials"
+    },
+    "zh": {
+      "contribution": "目标把一般问题写成关于独立顶点集计数的命题，涵盖零因子图为空的环，并要求在常数项到最高次非零项之间存在一个峰位。",
+      "credit": "Bilal Ahmad Rather 提出了这个一般问题，并给出了若干剩余类环族的单峰性结果。所附的 TrureTuring 形式化结果处理的是模数为三个不同素数之积的情形。",
+      "motivation": "按大小统计独立集，可以看出选择的顶点数增加时有多少种选法。Rather 问，交换环中的零乘积关系是否总使这些计数先单调不减，再单调不增。",
+      "statement": "在下列假设下，任意零因子图 $\\Gamma(R)$ 的独立多项式 $I(\\Gamma(R),t)$ 是否都是单峰的？等价地，记 $d=\\alpha(\\Gamma(R))$，是否总存在整数 $m$ 满足 $0\\le m\\le d$，使得系数序列 $s_0,\\ldots,s_m$ 单调不减，而 $s_m,\\ldots,s_d$ 单调不增？",
+      "title": "Rather 关于任意零因子图独立多项式单峰性的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-065343-F63D-rather-2026-zero-divisor-independence-unimodality",
+  "review_scope": {
+    "boundary_cases": "The empty graph gives a(0) = 1, d = 0 and m = 0. Both endpoints are permitted for the mode, including a constant sequence on a singleton interval. Equal coefficients satisfy the weak comparisons.",
+    "correspondence": {
+      "conclusion": "The mode lies between index zero and the independence number, inclusive. The coefficients are weakly increasing through the mode and weakly decreasing from it.",
+      "correspondence": "Vertex subtypes preserve each qualifying element and edge. The typed powerset filter counts the independent subsets at each size. The independence number is the greatest size with a positive count, and the interval comparisons express the coefficient chain in both directions.",
+      "definitions": "Section 1, p. 2, gives the ring, nonzero zero divisors and Anderson–Livingston edge rule. Section 2, pp. 3–4, defines independent sets, their maximum size and the polynomial and includes the empty graph.",
+      "hypotheses": "A nontrivial unital commutative ring and a finite subtype of nonzero zero divisors suffice. Every nonempty graph of this form is connected, as shown in the audit.",
+      "reviewer": "site-review-_53PIZy5vsBkCXvOdp1zRKzDvSXFDjq3CKL6V9VTFl4",
+      "scope": "The target covers the general finite-graph question on p. 18. The fixed TrureTuring result linked in admin.json covers Problem 1 on p. 24 for three distinct primes and supplies background credit.",
+      "source_statement": "Rather, arXiv:2606.04789v1, §3 p. 18, asks whether the independence polynomial of any zero divisor graph is unimodal, in the unnumbered sentence between Conjecture 1 and §4."
+    },
+    "dependencies": "The static review uses the registered Mathlib commit 56a005855ea17e0b0958f73ec801ae140b0a1679, specifically SimpleGraph and independence predicates and number, Fintype.ofFinite, the finset powerset and filter, and monotone and antitone order predicates. The linked result for Problem 1 is contextual credit.",
+    "domains": "The carrier is an arbitrary Type u with CommRing and Nontrivial. Only its zero-divisor vertex type has a Finite instance. The indices, mode and coefficients are natural numbers.",
+    "nonvacuity": "The ring modulo six yields three vertices and coefficients 1, 3, 1. The integers give an infinite nontrivial ring that satisfies the finite-vertex hypothesis.",
+    "preparer": "site-publication-1e6f780217ec85e4919e86d3db764bc9e26b052d",
+    "reviewer": "site-review-_53PIZy5vsBkCXvOdp1zRKzDvSXFDjq3CKL6V9VTFl4",
+    "source_sha256": "030eefd70cf7a78553718b06a82e0efd3dcd74b348a8943cb86487339ac2019d",
+    "target_digest": "ab73ca745ca2964410a9d518d92407f1d6f9d28b22839a1e0d7d17aceb6dcdfe"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Bilal Ahmad Rather"
+    ],
+    "locator": "End of §3, p. 18 (printed and PDF), the unnumbered question immediately after Conjecture 1 and before §4. “How about unimodality of the independence polynomial of any zero divisor graph?”",
+    "path": "README.md",
+    "prior_credit": "Bilal Ahmad Rather posed the general question and established unimodality for the residue rings $\\mathbb{Z}/n\\mathbb{Z}$ with $n\\in\\{p,p^2,p^3,pq,p^2q\\}$ for primes $p<q$, as summarized on p. 18. TrureTuring’s formal solution to the separate Problem 1 establishes unimodality and log-concavity for the three-distinct-prime family $n=pqr$ with primes $p<q<r$.",
+    "revision": "1e6f780217ec85e4919e86d3db764bc9e26b052d",
+    "sha256": "030eefd70cf7a78553718b06a82e0efd3dcd74b348a8943cb86487339ac2019d"
+  },
+  "source_digest": "030eefd70cf7a78553718b06a82e0efd3dcd74b348a8943cb86487339ac2019d",
+  "sources": {
+    "README.md": {
+      "sha256": "030eefd70cf7a78553718b06a82e0efd3dcd74b348a8943cb86487339ac2019d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Classical\n\nuniverse u\n\n/-- The nonzero zero divisors of a commutative ring. -/\nabbrev RatherZeroDivisorUnimodality.Vertex (R : Type u) [CommRing R] :=\n  {x : R // x ≠ 0 ∧ ∃ y : R, y ≠ 0 ∧ x * y = 0}\n\n/-- The Anderson–Livingston graph joins distinct vertices with zero product. -/\ndef RatherZeroDivisorUnimodality.graph (R : Type u) [CommRing R] :\n    SimpleGraph (RatherZeroDivisorUnimodality.Vertex R) where\n  Adj x y := x ≠ y ∧ x.val * y.val = 0\n  symm := ⟨by\n    rintro x y ⟨hne, hmul⟩\n    exact ⟨hne.symm, by simpa [mul_comm] using hmul⟩⟩\n  loopless := ⟨by\n    intro x h\n    exact h.1 rfl⟩\n\n/-- The coefficient at index k counts all independent vertex sets of size k. -/\nnoncomputable def RatherZeroDivisorUnimodality.coefficient {V : Type u}\n    [Fintype V] (G : SimpleGraph V) (k : ℕ) : ℕ :=\n  ((Finset.univ : Finset V).powerset.filter\n    (fun (S : Finset V) => G.IsIndepSet (S : Set V) ∧ S.card = k)).card\n\n/-- Rather's unnumbered question on p. 18, expressed as the proposed assertion. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (R : Type u) [CommRing R] [Nontrivial R]\n    [Finite (RatherZeroDivisorUnimodality.Vertex R)],\n    letI : Fintype (RatherZeroDivisorUnimodality.Vertex R) :=\n      Fintype.ofFinite (RatherZeroDivisorUnimodality.Vertex R)\n    let G := RatherZeroDivisorUnimodality.graph R\n    let a := RatherZeroDivisorUnimodality.coefficient G\n    let d := G.indepNum\n    ∃ m : ℕ, m ≤ d ∧ MonotoneOn a (Set.Iic m) ∧ AntitoneOn a (Set.Icc m d)\n",
+    "state": "preparing",
+    "target_digest": "ab73ca745ca2964410a9d518d92407f1d6f9d28b22839a1e0d7d17aceb6dcdfe"
+  },
+  "target_id": "proposition"
+}
